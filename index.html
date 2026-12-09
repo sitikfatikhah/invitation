@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>The Wedding of Reska &amp; Lisda | Undangan Sinematik Royal Garden</title>
+<!-- Google Fonts: Cormorant Garamond, Montserrat & Playfair Display -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Montserrat:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration matching image palette -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'royal-gold': '#D99B26',
+            'royal-gold-light': '#F5E6C8',
+            'royal-gold-dark': '#B87E18',
+            'royal-olive': '#7D8B54',
+            'royal-olive-dark': '#5D683E',
+            'royal-olive-light': '#F1F4EB',
+            'royal-charcoal': '#1C1D1A',
+            'royal-cream': '#F8F6F0',
+            'royal-ivory': '#FCFBF7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          boxShadow: {
+            'royal': '0 12px 36px -8px rgba(125, 139, 84, 0.22)',
+            'gold': '0 8px 24px -4px rgba(217, 155, 38, 0.35)',
+            'cinematic': '0 20px 40px -10px rgba(0, 0, 0, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom CSS Styling -->
+<style data-purpose="typography-and-effects">
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #1C1D1A;
+      background-color: #E9ECE1;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+    }
+    body {
+        overflow-x: hidden;
+    }
+    #invitation-container {
+        width: 100%;
+        max-width: 425px;
+        margin-left: auto;
+        margin-right: auto;
+        min-height: 100vh;
+    }
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    .gold-shimmer {
+      background: linear-gradient(135deg, #ECC877 0%, #D99B26 50%, #ECC877 100%);
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 10s linear infinite;
+    }
+    .animate-pulse-slow {
+      animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    /* Floating Sparkles & Petal Simulation */
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      80% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-450px) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, #FBE8A6 20%, #D99B26 70%, transparent 100%);
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(0.5px);
+      animation: floatParticle 8s infinite ease-in-out;
+    }
+    /* Sound equalizer wave animation */
+    @keyframes soundwave {
+      0%, 100% { height: 10px; }
+      50% { height: 18px; }
+    }
+    .groom-photo {
+        opacity: 0;
+        transform: scale(1.08);
+
+        animation: groomPhotoInOut 7s ease-in-out infinite;
+
+        /*
+         * Membuat foto terasa seperti cover/background
+         * tanpa mengganggu isi card.
+         */
+        filter: saturate(0.95) contrast(1.05);
+    }
+
+    @keyframes groomPhotoInOut {
+
+        /* Awal: foto tidak terlihat */
+        0% {
+            opacity: 0;
+            transform: scale(1.08);
+        }
+
+        /* Fade in */
+        20% {
+            opacity: 10;
+            transform: scale(1);
+        }
+
+        /* Foto diam */
+        65% {
+            opacity: 20;
+            transform: scale(1.03);
+        }
+
+        /* Fade out */
+        100% {
+            opacity: 0;
+            transform: scale(1.08);
+        }
+    }
+    /* =========================================
+   BRIDE CARD - CINEMATIC PHOTO
+========================================= */
+
+    .bride-photo {
+        opacity: 0;
+        transform: scale(1.08);
+        animation: bridePhotoInOut 10s ease-in-out infinite;
+        filter: saturate(0.95) contrast(1.05);
+    }
+
+    @keyframes bridePhotoInOut {
+        0% {
+            opacity: 0;
+            transform: scale(1.08);
+        }
+
+        20% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+}
+
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        color: #1C1D1A;
+        background-color: #E9ECE1;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-cormorant {
+        font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-playfair {
+        font-family: 'Playfair Display', serif;
+    }
+
+    /* ... CSS lainnya ... */
+
+    @keyframes soundwave {
+        0%, 100% {
+            height: 4px;
+        }
+
+        50% {
+            height: 18px;
+        }
+    }
+
+    .bar-1 {
+        animation: soundwave 0.8s ease-in-out infinite;
+    }
+
+    .bar-2 {
+        animation: soundwave 0.6s ease-in-out infinite 0.2s;
+    }
+
+    .bar-3 {
+        animation: soundwave 0.9s ease-in-out infinite 0.4s;
+    }
+
+    .bar-4 {
+        animation: soundwave 0.7s ease-in-out infinite 0.1s;
+    }
+
+
+    /* Royal Arch Cutout and Borders */
+    .royal-arch {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D99B26;
+      border-radius: 4px;
+    }
+    /* Film letterbox line styling */
+    .film-strip-border {
+      background-image: repeating-linear-gradient(90deg, #D99B26 0px, #D99B26 6px, transparent 6px, transparent 12px);
+    }
+  </style>
+<!-- END: Custom CSS Styling -->
+</head>
+<body class="antialiased selection:bg-royal-gold selection:text-white min-h-screen">
+<!-- Mobile Container Mockup Shell (Optimized 420px max-width viewport) -->
+<div
+    id="invitation-container"
+    data-purpose="mobile-viewport-wrapper"
+    class="relative w-full max-w-[425px] min-h-screen mx-auto bg-royal-cream shadow-2xl overflow-x-hidden pb-20 border-x border-[#E0DBCF]/40"
+>
+<!-- Floating Ambient Sparkle / Pollen Particles Container -->
+<div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none z-30">
+<div class="particle w-2 h-2 top-[35%] left-[15%]" style="animation-delay: 0s; animation-duration: 9s;"></div>
+<div class="particle w-3 h-3 top-[45%] left-[80%]" style="animation-delay: 2s; animation-duration: 11s;"></div>
+<div class="particle w-1.5 h-1.5 top-[60%] left-[30%]" style="animation-delay: 4s; animation-duration: 7s;"></div>
+<div class="particle w-2.5 h-2.5 top-[75%] left-[70%]" style="animation-delay: 1s; animation-duration: 10s;"></div>
+<div class="particle w-2 h-2 top-[88%] left-[20%]" style="animation-delay: 3s; animation-duration: 8s;"></div>
+</div>
+<!-- BEGIN: Floating Toolbars & Interactive Controls -->
+<!-- Top floating navigation pills matching reference template -->
+<!-- <header
+    class="fixed top-3 left-1/2 -translate-x-1/2 w-full max-w-[425px] px-4 z-40 flex justify-between items-center pointer-events-none"
+    data-purpose="top-navigation"
+>
+<button class="pointer-events-auto flex items-center gap-2 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md text-xs font-semibold tracking-wide text-royal-charcoal border border-gray-100 hover:bg-royal-gold hover:text-white transition-all duration-300" id="color-palette-btn">
+<i class="fa-solid fa-palette text-royal-gold"></i>
+<span>Colors</span>
+</button>
+<div class="pointer-events-auto flex items-center gap-1.5 bg-royal-charcoal/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-widest text-royal-gold uppercase border border-royal-gold/40 shadow">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+<span class="font-semibold">Cinematic 4K</span>
+</div>
+<button class="pointer-events-auto flex items-center gap-2 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md text-xs font-semibold tracking-wide text-royal-charcoal border border-gray-100 hover:bg-royal-gold hover:text-white transition-all duration-300" id="menu-toggle-btn">
+<i class="fa-solid fa-bars text-royal-gold"></i>
+<span>Menu</span>
+</button>
+</header> -->
+<!-- Color Palette Modal Preview (Inspired by reference) -->
+<aside class="fixed top-12 left-4 z-50 bg-white rounded-2xl p-4 shadow-2xl border border-gray-100 w-64 transform -translate-y-4 opacity-0 pointer-events-none transition-all duration-300" id="palette-modal">
+<div class="flex items-center justify-between mb-3 border-b pb-2">
+<h4 class="font-display text-sm font-semibold text-royal-charcoal">Theme Palette</h4>
+<button class="text-gray-400 hover:text-royal-charcoal text-xs" id="close-palette"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-md bg-[#D99B26] border shadow-sm"></span>
+<span class="text-royal-charcoal font-medium">Header / Gold (#D99B26)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-md bg-[#1C1D1A] border shadow-sm"></span>
+<span class="text-royal-charcoal font-medium">Body Color (#1C1D1A)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-md bg-[#FFFFFF] border shadow-sm"></span>
+<span class="text-royal-charcoal font-medium">Accent / White (#FFFFFF)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-md bg-[#7D8B54] border shadow-sm"></span>
+<span class="text-royal-charcoal font-medium">Royal Olive (#7D8B54)</span>
+</div>
+</div>
+</aside>
+<!-- Floating Audio Background Player with Rotating Vinyl Record -->
+<aside class="fixed bottom-20 right-4 z-40 pointer-events-auto" data-purpose="music-player">
+<button class="relative group flex items-center justify-center w-12 h-12 rounded-full bg-royal-charcoal/90 text-royal-gold border-2 border-royal-gold shadow-lg backdrop-blur-md transition-all active:scale-95" id="music-control" title="Play / Pause Musik">
+<!-- Vinyl Record Center -->
+<div class="animate-spin-slow w-9 h-9 rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center shadow-inner" id="disc-icon">
+<div class="w-3.5 h-3.5 rounded-full bg-royal-gold flex items-center justify-center">
+<div class="w-1 h-1 rounded-full bg-black"></div>
+</div>
+</div>
+<span class="absolute -top-1 -right-1 flex h-3 w-3" id="music-indicator">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-royal-gold opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-royal-gold"></span>
+</span>
+</button>
+<audio id="wedding-audio" loop="" preload="none">
+<source src="https://actions.google.com/sounds/v1/ambiences/outdoor_garden_summer.ogg" type="audio/ogg"/>
+</audio>
+</aside>
+<!-- END: Floating Toolbars & Interactive Controls -->
+<!-- BEGIN: Section 1 - Cover / Hero -->
+<section class="relative min-h-screen flex flex-col items-center justify-between text-center overflow-hidden px-6 pt-16 pb-10" data-purpose="cover-hero-section" id="cover">
+<!-- Background Botanical Chateau Illustration -->
+<div class="absolute inset-0 z-0">
+<img alt="Ethereal European Royal Botanical Garden" class="w-full h-full object-cover object-center filter brightness-[0.90] contrast-[1.05]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBkUU5w4X_EfJlm_VHzIJD7RX5odjRpv5wuP7gGvOpzPEyWz22DqdcUyER29BsVp1vIp2yKQowLFKi7uOAhqSRmTP5SZSogQIseG246OIa2XHnGlVaPULDrDO4RDHjLWCmJme4xJRzfZ7FOw87SZ2ySZf_T4W4odJWkwL8fpMC4_j6RqCQDv9XC1QEvbt5vj2_G1ID-h7yecl3iWZ883xtoth0PxEce-pyWCjqWh3Q5XWI34TZVBXl"/>
+<div class="absolute inset-0 bg-gradient-to-b from-white/75 via-white/35 to-royal-charcoal/90"></div>
+<div class="absolute inset-0 bg-royal-olive/15 mix-blend-multiply"></div>
+</div>
+<!-- Royal Architectural Arch Frame Overlay -->
+<div class="absolute inset-3 border-2 border-royal-gold/60 royal-arch pointer-events-none z-10">
+<div class="absolute inset-1 border border-royal-gold/30 royal-arch"></div>
+</div>
+<!-- Top Emblem / Monogram -->
+<div class="relative z-20 pt-8 flex flex-col items-center">
+<!-- Royal Monogram Seal -->
+<div class="w-16 h-16 rounded-full border-2 border-royal-gold bg-white/85 backdrop-blur-sm flex items-center justify-center shadow-md mb-3">
+<span class="font-cormorant font-bold text-2xl text-royal-gold tracking-tighter">R &amp; L</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="h-[1px] w-8 bg-royal-gold"></span>
+<p class="font-display tracking-[0.25em] text-[10px] uppercase font-semibold text-royal-gold-dark">The Wedding Film &amp; Invitation</p>
+<span class="h-[1px] w-8 bg-royal-gold"></span>
+</div>
+</div>
+<!-- Couple Names & Decorative Swag -->
+<div class="relative z-20 my-auto py-4">
+<h1 class="font-cormorant text-5xl font-bold tracking-widest text-royal-charcoal uppercase leading-none drop-shadow-sm">
+          RESKA
+        </h1>
+<div class="flex items-center justify-center my-2 gap-3">
+<span class="h-[1px] w-12 bg-royal-gold/70"></span>
+<span class="font-cormorant italic text-3xl text-royal-gold">&amp;</span>
+<span class="h-[1px] w-12 bg-royal-gold/70"></span>
+</div>
+<h1 class="font-cormorant text-5xl font-bold tracking-widest text-royal-charcoal uppercase leading-none drop-shadow-sm">
+          LISDA
+        </h1>
+<!-- Homage to reference date badge with Cinematic Tag -->
+<div class="mt-3 flex items-center justify-center gap-2">
+<div class="inline-block px-4 py-1 rounded-full bg-white/90 backdrop-blur-md border border-royal-gold/40 shadow-sm">
+<p class="font-serif tracking-[0.3em] text-xs text-royal-gold-dark font-bold">11 • 12 • 2025</p>
+</div>
+</div>
+</div>
+<!-- Guest Invitee Card & Unlock Button -->
+<div class="relative z-20 w-full max-w-xs space-y-3.5">
+<div class="bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/80 text-center">
+<p class="text-[10px] uppercase tracking-widest text-neutral-500 font-medium mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+<h3 class="font-serif font-bold text-lg text-royal-charcoal tracking-wide" id="guest-name">Tamu Kehormatan</h3>
+<p class="text-[10px] italic text-neutral-500 mt-1">Undangan Sinematik Royal Garden</p>
+</div>
+<!-- Call to Action Button: BUKA UNDANGAN & PUTAR VIDEO -->
+<button class="w-full py-3.5 px-6 rounded-full bg-royal-gold hover:bg-royal-gold-dark text-white font-semibold text-xs tracking-[0.2em] uppercase shadow-gold transition-all transform active:scale-95 flex items-center justify-center gap-3 group" id="btn-open-invitation">
+<i class="fa-solid fa-circle-play text-base group-hover:scale-110 transition-transform"></i>
+<span>Buka &amp; Putar Undangan</span>
+</button>
+</div>
+</section>
+<!-- END: Section 1 - Cover / Hero -->
+<!-- BEGIN: Section 1.5 - FEATURED CINEMATIC 9:16 VIDEO TEASER PLAYER -->
+<section class="relative py-14 px-5 bg-gradient-to-b from-royal-charcoal via-[#15231c] to-royal-charcoal text-white" data-purpose="cinematic-video-teaser" id="video-teaser">
+<!-- Subtle top film strip styling -->
+<div class="h-1.5 w-full film-strip-border opacity-40 mb-6"></div>
+<div class="text-center mb-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-royal-gold/20 border border-royal-gold/40 text-royal-gold text-[10px] font-semibold tracking-widest uppercase mb-2">
+<i class="fa-solid fa-film text-[10px]"></i>
+<span>Official Wedding Teaser</span>
+</div>
+<h2 class="font-cormorant text-3xl font-bold tracking-wider text-white">Our Cinematic Film</h2>
+<p class="text-xs text-neutral-300 font-light mt-1 max-w-xs mx-auto">
+      Kisah cinta Reska &amp; Lisda diabadikan dalam sinematografi berlatar royal botanical chateau.
+    </p>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-3"></div>
+</div>
+<!-- Vertical 9:16 Cinematic Mockup Player Container -->
+<div class="relative mx-auto w-full max-w-[320px] aspect-[9/16] rounded-3xl overflow-hidden border-2 border-royal-gold/60 shadow-cinematic group bg-black" id="hero-video-mockup">
+<!-- Video Poster Image (IMAGE_8) -->
+<img alt= Reska &amp; Lisda Cinematic Video Teaser" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 filter brightness-90" id="teaser-poster-img" src="https://lh3.googleusercontent.com/aida/AEtjO1VMg3JzyAvTZrNZNcXwAEBwer0WxECTyMbOQ8tSwkUURZSPWBTb4x2i85BymBHNrYcnLPwfVHXUtt0CnfpYTxUu_tKQU3kyN5UTwZp25Hca4c7OyIFHckFICFeFOVtcLYtUUigKc5ACV_KSsmQtVCZvSsJE9tz9Zz_XHR76GUzFuJsS02kyeISxLuF6k7ZXyeFTHgEwDwN1b6O_ja5slpg559A0tfN9skGivtVgOVZKHj4eMb-ooiYjIw"/>
+<!-- Cinematic Vignette & Lighting Gradients -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60 pointer-events-none"></div>
+<div class="absolute inset-0 bg-radial from-amber-200/10 via-transparent to-black/50 pointer-events-none"></div>
+<!-- Top Overlay: Status Bar, Resolution & Sound Wave -->
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between z-20">
+<div class="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 text-[10px]">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+<span class="font-semibold text-white tracking-wider">REC</span>
+<span class="text-neutral-400">| 4K UHD</span>
+</div>
+<!-- Sound Wave Visualizer Simulator -->
+<div class="flex items-end gap-0.5 h-5 px-2 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10" id="sound-bars">
+<span class="w-1 bg-royal-gold rounded-full bar-1"></span>
+<span class="w-1 bg-royal-gold rounded-full bar-2"></span>
+<span class="w-1 bg-royal-gold rounded-full bar-3"></span>
+<span class="w-1 bg-royal-gold rounded-full bar-4"></span>
+</div>
+</div>
+<!-- Center Interactive Play Action with Ripple Pulse -->
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20 cursor-pointer" id="video-play-trigger">
+<div class="relative flex items-center justify-center">
+<!-- Ripple effect rings -->
+<div class="absolute w-20 h-20 rounded-full border border-royal-gold/40 animate-ping"></div>
+<div class="absolute w-24 h-24 rounded-full border border-royal-gold/20 animate-pulse-slow"></div>
+<button aria-label="Putar Video Teaser" class="w-16 h-16 rounded-full bg-royal-gold/90 hover:bg-royal-gold text-royal-charcoal flex items-center justify-center shadow-gold transition transform group-hover:scale-110 active:scale-95 border-2 border-white">
+<i class="fa-solid fa-play text-xl ml-1 text-royal-charcoal" id="play-pause-icon"></i>
+</button>
+</div>
+<span class="mt-4 text-xs font-semibold tracking-widest text-white/95 uppercase bg-black/50 backdrop-blur-sm px-3.5 py-1 rounded-full border border-white/15">
+        Putar Video Teaser
+      </span>
+</div>
+<!-- Video Simulated Playing State Overlay (Hidden by default) -->
+<div class="absolute inset-0 bg-black/40 backdrop-blur-[1px] hidden flex flex-col justify-between p-4 z-10" id="video-active-overlay">
+<div class="mt-auto"></div>
+</div>
+<!-- Bottom Player Control Bar -->
+<div class="absolute bottom-3 left-3 right-3 z-20 bg-black/75 backdrop-blur-md p-3 rounded-2xl border border-white/15 space-y-2">
+<!-- Progress Bar -->
+<div class="relative w-full h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer" id="teaser-progress-track">
+<div class="h-full bg-royal-gold rounded-full transition-all duration-300 w-1/3" id="teaser-progress-bar"></div>
+</div>
+<!-- Controls & Timestamps -->
+<div class="flex items-center justify-between text-xs text-white/90">
+<div class="flex items-center gap-2.5">
+<button class="hover:text-royal-gold transition text-xs" id="ctrl-play-btn" title="Play/Pause">
+<i class="fa-solid fa-play" id="ctrl-play-icon"></i>
+</button>
+<button class="hover:text-royal-gold transition text-xs" id="ctrl-volume-btn" title="Mute/Unmute">
+<i class="fa-solid fa-volume-high" id="ctrl-volume-icon"></i>
+</button>
+<span class="text-[10px] text-neutral-300 font-mono tracking-tight" id="ctrl-timer">00:45 / 02:45</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[9px] bg-royal-gold/30 text-royal-gold-light px-1.5 py-0.5 rounded font-mono font-semibold">HD</span>
+<button class="hover:text-royal-gold transition text-xs" id="ctrl-fullscreen-btn" title="Fullscreen">
+<i class="fa-solid fa-expand"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<p class="text-[11px] text-neutral-400 text-center mt-4 italic">
+    *Sentuh tombol putar untuk menikmati video sinematik dengan audio resolusi tinggi.
+  </p>
+<!-- Bottom film strip border -->
+<div class="h-1.5 w-full film-strip-border opacity-40 mt-8"></div>
+</section>
+<!-- END: Section 1.5 - FEATURED CINEMATIC VIDEO TEASER -->
+<!-- BEGIN: Section 2 - Welcome & Sacred Quran Quote -->
+<section class="relative py-16 px-6 bg-royal-ivory text-center" data-purpose="quote-section" id="quote">
+<!-- Decorative Corner Flora Motif -->
+<div class="flex justify-center mb-4">
+<div class="w-10 h-10 rounded-full bg-royal-olive-light flex items-center justify-center text-royal-olive border border-royal-olive/30">
+<i class="fa-solid fa-leaf text-sm"></i>
+</div>
+</div>
+<h3 class="font-serif text-2xl font-bold text-royal-gold-dark mb-2 tracking-wide">Bismillahirrohmanirrohim</h3>
+<p class="text-xs text-neutral-600 font-light leading-relaxed mb-6 px-4">
+        Assalamu’alaikum Warahmatullahi Wabarakatuh.<br/>
+        Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan, dengan penuh rasa syukur kami memohon rahmat dan ridho-Nya:
+      </p>
+<!-- Sacred Quran Card -->
+<div class="relative bg-white p-6 rounded-2xl border border-royal-gold/25 shadow-royal">
+<!-- Botanical flourish -->
+<p class="font-serif italic text-sm md:text-base leading-relaxed text-royal-charcoal mb-4">
+          “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+        </p>
+<div class="flex items-center justify-center gap-2">
+<span class="h-[1px] w-6 bg-royal-gold"></span>
+<span class="font-sans text-[11px] font-semibold tracking-wider text-royal-gold uppercase">QS. Ar-Rum: 21</span>
+<span class="h-[1px] w-6 bg-royal-gold"></span>
+</div>
+</div>
+</section>
+<!-- END: Section 2 - Welcome & Sacred Quran Quote -->
+<!-- BEGIN: Section 3 - The Couple (Mempelai) -->
+<section class="relative py-16 px-6 bg-royal-cream" data-purpose="couple-profiles" id="couple">
+<div class="text-center mb-8">
+<span class="text-[10px] tracking-[0.25em] text-royal-olive-dark uppercase font-bold">Royal Couple</span>
+<h2 class="font-serif text-3xl font-bold text-royal-charcoal mt-1">Mempelai Bahagia</h2>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-2"></div>
+</div>
+<!-- Feature Couple Photo from Snapshot (IMAGE_8) -->
+<div class="relative mb-10">
+<div class="relative mx-auto w-64 h-88 royal-arch overflow-hidden border-4 border-white shadow-2xl">
+<img alt= Reska &amp; Lisda Wedding Portrait" class="w-full h-full object-cover object-top" src="/public/08.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-0 right-0 text-center text-white font-serif tracking-widest text-xs uppercase" Reska &amp; Lisda</span>
+</div>
+<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white px-4 py-1 rounded-full shadow-md border border-royal-gold/30 whitespace-nowrap">
+<p class="font-cormorant italic text-xs font-semibold text-royal-gold">European Chateau Garden, 2025</p>
+</div>
+</div>
+<!-- Groom Profile Card -->
+<div
+    class="groom-card bg-white rounded-2xl p-6 border border-royal-olive/20 shadow-sm text-center mb-6 relative overflow-hidden"
+    data-purpose="groom-card"
+    >
+        <!-- Background Photo -->
+        <div
+            class="absolute inset-0 bg-cover bg-center bg-no-repeat groom-photo"
+            style="background-image: url('/public/07.jpeg');"
+        ></div>
+
+        <!-- Overlay agar tulisan tetap terbaca -->
+        <div class="absolute inset-0 bg-white/30"></div>
+
+        <!-- Content -->
+        <div class="relative z-10">
+              <!-- Icon -->
+            <div
+                class="w-20 h-20 mx-auto rounded-full bg-white/50 backdrop-blur-sm border-2 border-royal-gold flex items-center justify-center mb-3 shadow-lg"
+            >
+                <i class="fa-solid fa-person-dress text-2xl text-royal-gold"></i>
+            </div>
+
+            <h3 class="font-cormorant text-2xl font-bold text-royal-charcoal">
+                Reska Danial, S.T.
+            </h3>
+
+            <p class="text-[11px] font-semibold text-royal-gold-dark uppercase tracking-wider mb-2">
+                Mempelai Pria
+            </p>
+
+            <p class="text-xs text-neutral-600 leading-relaxed mb-4">
+                Putra sulung dari:<br />
+
+                <strong class="text-royal-charcoal">
+                    Bpk. Ir. H. Ahmad Danial
+                </strong>
+
+                <br />
+
+                &amp;
+
+                <strong class="text-royal-charcoal">
+                    Ibu Hj. Faridah Danial
+                </strong>
+            </p>
+
+            <a
+                class="inline-flex items-center gap-2 text-xs font-medium text-royal-olive hover:text-royal-gold transition"
+                href="https://instagram.com"
+                rel="noopener noreferrer"
+                target="_blank"
+            >
+                <i class="fa-brands fa-instagram"></i>
+                <span>Reskadanial</span>
+            </a>
+
+        </div>
+</div>
+
+<!-- Connecting Ampersand Icon -->
+<div class="flex items-center justify-center my-4">
+<div class="w-10 h-10 rounded-full bg-royal-gold text-white font-serif italic text-xl flex items-center justify-center shadow-gold">
+          &amp;
+        </div>
+</div>
+<!-- Bride Profile Card -->
+<div
+    class="bg-white rounded-2xl p-6 border border-royal-olive/20 shadow-sm text-center relative overflow-hidden bride-card"
+    data-purpose="bride-card"
+>
+    <!-- Background Photo -->
+    <div
+        class="absolute inset-0 bg-cover bg-center bg-no-repeat bride-photo"
+        style="background-image: url('public/06.jpeg');"
+    ></div>
+
+    <!-- Soft overlay -->
+    <div class="absolute inset-0 bg-white/25"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+
+        <!-- Icon -->
+        <div
+            class="w-20 h-20 mx-auto rounded-full bg-white/50 backdrop-blur-sm border-2 border-royal-gold flex items-center justify-center mb-3 shadow-lg"
+        >
+            <i class="fa-solid fa-person-dress text-2xl text-royal-gold"></i>
+        </div>
+
+        <h3 class="font-cormorant text-2xl font-bold text-royal-charcoal drop-shadow-sm">
+            Lisda Az-Zahra, B.A.
+        </h3>
+
+        <p class="text-[11px] font-semibold text-royal-gold-dark uppercase tracking-wider mb-2">
+            Mempelai Wanita
+        </p>
+
+        <p class="text-xs text-neutral-700 leading-relaxed mb-4">
+            Putri kedua dari:<br/>
+            <strong class="text-royal-charcoal">
+                Bpk. Dr. H. Mansyur Rahman
+            </strong>
+            <br/>
+            &amp;
+            <strong class="text-royal-charcoal">
+                Ibu Dra. Hj. Siti Fatimah
+            </strong>
+        </p>
+
+        <a
+            class="inline-flex items-center gap-2 text-xs font-medium text-royal-olive hover:text-royal-gold transition bg-white/50 backdrop-blur-sm px-3 py-1.5 rounded-full"
+            href="https://instagram.com"
+            rel="noopener noreferrer"
+            target="_blank"
+        >
+            <i class="fa-brands fa-instagram"></i>
+            <span>@Lisdaazzahra</span>
+        </a>
+
+    </div>
+</div>
+</section>
+<!-- END: Section 3 - The Couple (Mempelai) -->
+<!-- BEGIN: Section 4 - Countdown Timer & Save The Date -->
+<section class="relative py-14 px-6 bg-royal-olive text-white text-center" data-purpose="countdown-section" id="timer">
+<div class="relative z-10">
+<span class="text-[10px] tracking-[0.3em] uppercase text-royal-gold-light font-semibold">Counting Down To Our Forever</span>
+<h3 class="font-serif text-3xl font-bold mt-1 mb-6">Save The Date</h3>
+<!-- Countdown Grid -->
+<div class="grid grid-cols-4 gap-2 mb-8 max-w-xs mx-auto">
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/20">
+<span class="font-cormorant text-3xl font-bold text-white block" id="days">18</span>
+<span class="text-[9px] uppercase tracking-wider text-royal-gold-light font-medium">Hari</span>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/20">
+<span class="font-cormorant text-3xl font-bold text-white block" id="hours">08</span>
+<span class="text-[9px] uppercase tracking-wider text-royal-gold-light font-medium">Jam</span>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/20">
+<span class="font-cormorant text-3xl font-bold text-white block" id="minutes">45</span>
+<span class="text-[9px] uppercase tracking-wider text-royal-gold-light font-medium">Menit</span>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/20">
+<span class="font-cormorant text-3xl font-bold text-white block" id="seconds">20</span>
+<span class="text-[9px] uppercase tracking-wider text-royal-gold-light font-medium">Detik</span>
+</div>
+</div>
+<!-- Google Calendar Integration Button -->
+<a class="inline-flex items-center gap-2 bg-royal-gold hover:bg-royal-gold-dark text-white text-xs font-semibold px-6 py-3 rounded-full shadow-lg transition transform active:scale-95" href="https://calendar.google.com" rel="noopener noreferrer" target="_blank">
+<i class="fa-regular fa-calendar-plus"></i>
+<span>Tambahkan ke Kalender</span>
+</a>
+</div>
+</section>
+<!-- END: Section 4 - Countdown Timer & Save The Date -->
+<!-- BEGIN: Section 5 - Wedding Events (Rangkaian Acara) -->
+<section class="relative py-16 px-6 bg-royal-ivory" data-purpose="wedding-events" id="events">
+<div class="text-center mb-8">
+<span class="text-[10px] tracking-[0.25em] text-royal-olive-dark uppercase font-bold">Royal Ceremonies</span>
+<h2 class="font-serif text-3xl font-bold text-royal-charcoal mt-1">Rangkaian Acara</h2>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-2"></div>
+</div>
+<div class="space-y-6">
+<!-- Event 1: Akad Nikah -->
+<article class="bg-white rounded-2xl p-6 border-t-4 border-t-royal-gold border-x border-b border-gray-100 shadow-md text-center relative">
+<div class="w-12 h-12 mx-auto rounded-full bg-royal-gold-light/40 flex items-center justify-center text-royal-gold-dark mb-3">
+<i class="fa-solid fa-ring text-lg"></i>
+</div>
+<h3 class="font-cormorant text-2xl font-bold text-royal-charcoal">Akad Nikah</h3>
+<p class="text-xs text-neutral-500 mb-4">Kamis, 11 Desember 2025</p>
+<div class="inline-block bg-royal-cream px-4 py-1.5 rounded-full border border-royal-gold/30 text-xs font-semibold text-royal-charcoal mb-4">
+<i class="fa-regular fa-clock text-royal-gold mr-1"></i> 08.00 - 10.00 WIB
+          </div>
+<p class="text-xs font-semibold text-royal-charcoal mb-1">Grand Chateau Ballroom &amp; Courtyard</p>
+<p class="text-xs text-neutral-500 leading-relaxed mb-5">Jl. Siliwangi No. 88, Cidadap, Kota Bandung, Jawa Barat</p>
+<a class="inline-flex items-center gap-2 text-xs font-semibold text-royal-gold-dark border border-royal-gold/50 rounded-full px-5 py-2 hover:bg-royal-gold hover:text-white transition" href="https://maps.google.com" rel="noopener noreferrer" target="_blank">
+<i class="fa-solid fa-location-dot"></i>
+<span>Google Maps</span>
+</a>
+</article>
+<!-- Event 2: Royal Reception -->
+<article class="bg-white rounded-2xl p-6 border-t-4 border-t-royal-olive border-x border-b border-gray-100 shadow-md text-center relative">
+<div class="w-12 h-12 mx-auto rounded-full bg-royal-olive-light flex items-center justify-center text-royal-olive mb-3">
+<i class="fa-solid fa-champagne-glasses text-lg"></i>
+</div>
+<h3 class="font-cormorant text-2xl font-bold text-royal-charcoal">Resepsi Pernikahan</h3>
+<p class="text-xs text-neutral-500 mb-4">Kamis, 11 Desember 2025</p>
+<div class="inline-block bg-royal-cream px-4 py-1.5 rounded-full border border-royal-olive/30 text-xs font-semibold text-royal-charcoal mb-4">
+<i class="fa-regular fa-clock text-royal-olive mr-1"></i> 11.00 - 14.00 WIB
+          </div>
+<p class="text-xs font-semibold text-royal-charcoal mb-1">The Royal Pavillion &amp; Rose Garden</p>
+<p class="text-xs text-neutral-500 leading-relaxed mb-5">Jl. Siliwangi No. 88, Cidadap, Kota Bandung, Jawa Barat</p>
+<a class="inline-flex items-center gap-2 text-xs font-semibold text-royal-olive border border-royal-olive/50 rounded-full px-5 py-2 hover:bg-royal-olive hover:text-white transition" href="https://maps.google.com" rel="noopener noreferrer" target="_blank">
+<i class="fa-solid fa-location-dot"></i>
+<span>Google Maps</span>
+</a>
+</article>
+</div>
+</section>
+<!-- END: Section 5 - Wedding Events (Rangkaian Acara) -->
+<!-- BEGIN: Section 5.5 - DEDICATED CINEMATIC REELS & VIDEO HIGHLIGHTS -->
+<section class="relative py-16 px-6 bg-gradient-to-b from-royal-charcoal to-[#18261e] text-white" data-purpose="cinematic-reels-highlights" id="reels-section">
+<div class="text-center mb-8">
+<span class="text-[10px] tracking-[0.25em] text-royal-gold uppercase font-bold">Sinema &amp; Dokumentasi</span>
+<h2 class="font-serif text-3xl font-bold text-white mt-1">Video Dokumentasi &amp; Teaser</h2>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-2"></div>
+<p class="text-xs text-neutral-300 mt-3 px-4 font-light">
+      Kumpulan cuplikan video vertikal sinematik momen terindah perjalanan cinta kami.
+    </p>
+</div>
+<!-- Horizontal Scrollable Reel Cards -->
+<div class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar -mx-2 px-2 snap-x snap-mandatory">
+<!-- Reel 1: The Proposal Film -->
+<div class="flex-shrink-0 w-52 snap-center rounded-2xl overflow-hidden border border-royal-gold/40 shadow-xl bg-black/80 relative group cursor-pointer" onclick="openVideoModal('The Proposal Film', '03:12', 'Momen sakral saat Reska meminta Lisda menjadi pendamping hidupnya di Rose Gazebo.')">
+<div class="relative h-72 overflow-hidden">
+<img alt="The Proposal Reel" 
+    class="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
+    src="/public/01_3.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-[9px] font-mono text-royal-gold border border-royal-gold/30">
+          03:12
+        </span>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-11 h-11 rounded-full bg-royal-gold/90 text-royal-charcoal flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+<i class="fa-solid fa-play ml-0.5 text-xs"></i>
+</div>
+</div>
+</div>
+<div class="p-3.5">
+<span class="text-[9px] uppercase tracking-wider text-royal-gold font-bold">Chapter 01</span>
+<h4 class="font-cormorant text-base font-bold text-white leading-snug">The Proposal Film</h4>
+<p class="text-[10px] text-neutral-400 mt-1 line-clamp-2">Janji suci di bawah gazebo mawar kuning Bandung.</p>
+</div>
+</div>
+<!-- Reel 2: Prewedding Highlights -->
+<div class="flex-shrink-0 w-52 snap-center rounded-2xl overflow-hidden border border-royal-gold/40 shadow-xl bg-black/80 relative group cursor-pointer" onclick="openVideoModal('Prewedding Highlights', '02:45', 'Film teaser resmi di taman istana Eropa dengan busana olive &amp; gold bordir.')">
+<div class="relative h-72 overflow-hidden">
+<img alt="Prewedding Highlights Reel" 
+    class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" 
+    src="/public/03.3.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-[9px] font-mono text-royal-gold border border-royal-gold/30">
+          02:45
+        </span>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-11 h-11 rounded-full bg-royal-gold/90 text-royal-charcoal flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+<i class="fa-solid fa-play ml-0.5 text-xs"></i>
+</div>
+</div>
+</div>
+<div class="p-3.5">
+<span class="text-[9px] uppercase tracking-wider text-royal-gold font-bold">Chapter 02</span>
+<h4 class="font-cormorant text-base font-bold text-white leading-snug">Prewedding Highlights</h4>
+<p class="text-[10px] text-neutral-400 mt-1 line-clamp-2">Suasana magis chateau ballroom dan air mancur klasik.</p>
+</div>
+</div>
+<!-- Reel 3: Save The Date Motion Film -->
+<div class="flex-shrink-0 w-52 snap-center rounded-2xl overflow-hidden border border-royal-gold/40 shadow-xl bg-black/80 relative group cursor-pointer" onclick="openVideoModal('Save The Date Motion Film', '01:30', 'Animasi tipografi sinematik dan undangan eksklusif rangkaian hari bahagia.')">
+<div class="relative h-72 overflow-hidden">
+<img alt="Save The Date Reel" 
+    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" 
+    src="/public/04.3.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-[9px] font-mono text-royal-gold border border-royal-gold/30">
+          01:30
+        </span>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-11 h-11 rounded-full bg-royal-gold/90 text-royal-charcoal flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+<i class="fa-solid fa-play ml-0.5 text-xs"></i>
+</div>
+</div>
+</div>
+<div class="p-3.5">
+<span class="text-[9px] uppercase tracking-wider text-royal-gold font-bold">Chapter 03</span>
+<h4 class="font-cormorant text-base font-bold text-white leading-snug">Save The Date Motion</h4>
+<p class="text-[10px] text-neutral-400 mt-1 line-clamp-2">Undangan gerak sinematik 11 Desember 2025.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Section 5.5 - DEDICATED CINEMATIC REELS & VIDEO HIGHLIGHTS -->
+<!-- BEGIN: Interactive Video Modal Player -->
+<div class="fixed inset-0 z-50 bg-black/90 backdrop-blur-lg flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300" id="video-modal">
+<div class="relative w-full max-w-sm bg-neutral-950 rounded-3xl overflow-hidden border border-royal-gold/50 shadow-2xl">
+<div class="flex items-center justify-between p-4 border-b border-white/10">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+<h4 class="font-cormorant text-lg font-bold text-white" id="modal-video-title">The Wedding Film</h4>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" onclick="closeVideoModal()">
+<i class="fa-solid fa-xmark text-sm"></i>
+</button>
+</div>
+<div class="relative aspect-[9/16] max-h-[65vh] w-full bg-black overflow-hidden flex items-center justify-center">
+<img alt="Cinema Reel Frame" class="w-full h-full object-cover object-center opacity-85" id="modal-video-thumb" src="https://lh3.googleusercontent.com/aida/AEtjO1VMg3JzyAvTZrNZNcXwAEBwer0WxECTyMbOQ8tSwkUURZSPWBTb4x2i85BymBHNrYcnLPwfVHXUtt0CnfpYTxUu_tKQU3kyN5UTwZp25Hca4c7OyIFHckFICFeFOVtcLYtUUigKc5ACV_KSsmQtVCZvSsJE9tz9Zz_XHR76GUzFuJsS02kyeISxLuF6k7ZXyeFTHgEwDwN1b6O_ja5slpg559A0tfN9skGivtVgOVZKHj4eMb-ooiYjIw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40"></div>
+<!-- Simulated active video stream animation -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-royal-gold/90 text-royal-charcoal flex items-center justify-center shadow-lg animate-pulse mb-3">
+<i class="fa-solid fa-circle-play text-3xl"></i>
+</div>
+<p class="text-xs text-white font-medium tracking-wide uppercase bg-black/60 px-3 py-1 rounded-full border border-white/10">
+          Memutar Video Sinematik 4K...
+        </p>
+</div>
+</div>
+<div class="p-4 bg-neutral-900 border-t border-white/10 space-y-2">
+<div class="flex items-center justify-between text-[11px] text-royal-gold">
+<span id="modal-video-duration">Durasi: 02:45</span>
+<span class="text-neutral-400">Audio: Dolby Atmos 5.1</span>
+</div>
+<p class="text-xs text-neutral-300" id="modal-video-desc">
+        Kisah cinta Reska &amp; Lisda dalam balutan sinematik royal garden.
+      </p>
+<button class="w-full mt-2 py-2.5 rounded-full bg-royal-gold hover:bg-royal-gold-dark text-royal-charcoal font-semibold text-xs tracking-wider uppercase transition" onclick="closeVideoModal()">
+        Tutup Pemutar
+      </button>
+</div>
+</div>
+</div>
+<!-- END: Interactive Video Modal Player -->
+<!-- BEGIN: Section 6 - Love Story (Kisah Kasih) -->
+<section class="relative py-16 px-6 bg-royal-cream" data-purpose="love-story" id="story">
+<div class="text-center mb-8">
+<span class="text-[10px] tracking-[0.25em] text-royal-olive-dark uppercase font-bold">Our Journey</span>
+<h2 class="font-serif text-3xl font-bold text-royal-charcoal mt-1">Kisah Kasih Kami</h2>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-2"></div>
+</div>
+<!-- Vertical Timeline with Golden Nodes -->
+<div class="relative border-l-2 border-royal-gold/40 ml-4 pl-6 space-y-8">
+<!-- Story Item 1 -->
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-royal-gold border-2 border-white shadow"></div>
+<span class="text-[10px] font-bold tracking-widest text-royal-gold uppercase">Musim Semi 2021</span>
+<h4 class="font-cormorant text-xl font-bold text-royal-charcoal">Pertemuan di Konferensi Arsitektur</h4>
+<p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+            Takdir mempertemukan kami dalam sebuah simposium botani dan lansekap di Bandung. Percakapan hangat tentang taman klasik Eropa mengawali persahabatan yang tulus.
+          </p>
+</div>
+<!-- Story Item 2 -->
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-royal-olive border-2 border-white shadow"></div>
+<span class="text-[10px] font-bold tracking-widest text-royal-olive uppercase">Musim Panas 2023</span>
+<h4 class="font-cormorant text-xl font-bold text-royal-charcoal">Mekar Bersemi Menuju Komitmen</h4>
+<p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+            Dua tahun saling mendukung dalam cita-cita dan kedewasaan spiritual. Restu dari kedua belah orang tua mengukuhkan niat suci kami untuk melangkah bersama.
+          </p>
+</div>
+<!-- Story Item 3 -->
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-royal-gold-dark border-2 border-white shadow"></div>
+<span class="text-[10px] font-bold tracking-widest text-royal-gold-dark uppercase">Awal Tahun 2025</span>
+<h4 class="font-cormorant text-xl font-bold text-royal-charcoal">Lamaran &amp; Menuju Janji Suci</h4>
+<p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+            Di bawah naungan gazebo bunga mawar kuning, janji saling melengkapi diikrarkan. Kini kami siap mengikat janji suci di hadapan Sang Pencipta.
+          </p>
+</div>
+</div>
+</section>
+<!-- END: Section 6 - Love Story (Kisah Kasih) -->
+<!-- BEGIN: Section 7 - Royal Photo Gallery -->
+<section class="relative py-16 px-6 bg-royal-ivory" data-purpose="photo-gallery" id="gallery">
+<div class="text-center mb-8">
+<span class="text-[10px] tracking-[0.25em] text-royal-olive-dark uppercase font-bold">Moments of Joy</span>
+<h2 class="font-serif text-3xl font-bold text-royal-charcoal mt-1">Galeri Foto</h2>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-2"></div>
+</div>
+<!-- Masonry Grid with Provided Snapshot Photos -->
+<div class="grid grid-cols-2 gap-3">
+<div class="space-y-3">
+<!-- Item 1: Royal Garden Painting -->
+<div class="overflow-hidden rounded-xl border border-royal-gold/30 shadow-md">
+<img alt="Garden Chateau Gazebo" 
+    class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500" 
+    src="/public/02.jpeg"/>
+</div>
+<!-- Item 2: Couple Close up (IMAGE_8) -->
+<div class="overflow-hidden rounded-xl border border-royal-gold/30 shadow-md">
+<img alt="Couple Portrait In Garden" 
+    class="w-full h-64 object-cover object-top hover:scale-105 transition-transform duration-500" 
+    src="/public/03.3.jpeg"/>
+</div>
+</div>
+<div class="space-y-3">
+<!-- Item 3: Couple Full Shot (IMAGE_8) -->
+<div class="overflow-hidden rounded-xl border border-royal-gold/30 shadow-md">
+<img alt="Couple Near Marble Fountain" 
+    class="w-full h-64 object-cover object-center hover:scale-105 transition-transform duration-500" 
+    src="/public/04.3.jpeg"/>
+</div>
+<!-- Item 4: Royal Chateau Art -->
+<div class="overflow-hidden rounded-xl border border-royal-gold/30 shadow-md">
+<img alt="European Royal Botanical Estate" 
+    class="w-full h-48 object-cover object-top hover:scale-105 transition-transform duration-500" 
+    src="/public/05.jpeg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Section 7 - Royal Photo Gallery -->
+<!-- BEGIN: Section 8 - Wedding Gift / Amplop Digital -->
+<section class="relative py-16 px-6 bg-royal-cream" data-purpose="wedding-gifts" id="gifts">
+<div class="text-center mb-8">
+<span class="text-[10px] tracking-[0.25em] text-royal-olive-dark uppercase font-bold">Token of Love</span>
+<h2 class="font-serif text-3xl font-bold text-royal-charcoal mt-1">Kado Pernikahan</h2>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-2"></div>
+<p class="text-xs text-neutral-600 mt-3 px-4">
+          Doa restu Anda adalah karunia terindah bagi kami. Namun jika ingin memberikan tanda kasih secara digital, Anda dapat melalui rekening berikut:
+        </p>
+</div>
+<!-- Bank Cards -->
+<div class="space-y-4">
+<!-- BCA Card -->
+<div class="bg-gradient-to-br from-white to-royal-ivory p-5 rounded-2xl border border-royal-gold/30 shadow-sm relative">
+<div class="flex items-center justify-between mb-4">
+<span class="font-bold text-sm text-blue-800 tracking-wider">BANK BCA</span>
+<i class="fa-solid fa-credit-card text-royal-gold text-lg"></i>
+</div>
+<p class="text-[11px] text-neutral-500 uppercase">Nomor Rekening</p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-mono text-base font-bold text-royal-charcoal tracking-widest" id="acc-bca">8420 8891 23</span>
+<button class="bg-royal-gold hover:bg-royal-gold-dark text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow transition active:scale-95" onclick="copyToClipboard('8420889123', 'Rekening BCA')">
+              Salin No.
+            </button>
+</div>
+<p class="text-xs text-neutral-600 mt-2 font-medium">a.n. Reska Danial</p>
+</div>
+<!-- Mandiri Card -->
+<div class="bg-gradient-to-br from-white to-royal-ivory p-5 rounded-2xl border border-royal-olive/30 shadow-sm relative">
+<div class="flex items-center justify-between mb-4">
+<span class="font-bold text-sm text-blue-900 tracking-wider">BANK MANDIRI</span>
+<i class="fa-solid fa-building-columns text-royal-olive text-lg"></i>
+</div>
+<p class="text-[11px] text-neutral-500 uppercase">Nomor Rekening</p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-mono text-base font-bold text-royal-charcoal tracking-widest" id="acc-mandiri">131 00 2489 7710</span>
+<button class="bg-royal-olive hover:bg-royal-olive-dark text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow transition active:scale-95" onclick="copyToClipboard('1310024897710', 'Rekening Mandiri')">
+              Salin No.
+            </button>
+</div>
+<p class="text-xs text-neutral-600 mt-2 font-medium">a.n. Lisda Az-Zahra</p>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-royal-charcoal text-white text-xs px-4 py-2 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50" id="copy-toast">
+        Nomor rekening disalin!
+      </div>
+</section>
+<!-- END: Section 8 - Wedding Gift / Amplop Digital -->
+<!-- BEGIN: Section 9 - RSVP & Ucapan Doa (Guestbook) -->
+<section class="relative py-16 px-6 bg-royal-ivory" data-purpose="guestbook-rsvp" id="rsvp">
+<div class="text-center mb-8">
+<span class="text-[10px] tracking-[0.25em] text-royal-olive-dark uppercase font-bold">Confirmation &amp; Wishes</span>
+<h2 class="font-serif text-3xl font-bold text-royal-charcoal mt-1">RSVP &amp; Ucapan Doa</h2>
+<div class="w-12 h-0.5 bg-royal-gold mx-auto mt-2"></div>
+</div>
+<!-- RSVP Form -->
+<form class="bg-white p-6 rounded-2xl border border-royal-gold/20 shadow-sm space-y-4 mb-8" id="rsvp-form">
+<div>
+<label class="block text-xs font-semibold text-royal-charcoal mb-1">Nama Lengkap</label>
+<input class="w-full text-xs rounded-xl border-gray-200 focus:border-royal-gold focus:ring-royal-gold" id="rsvp-name" placeholder="Contoh: Rian &amp; Partner" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-royal-charcoal mb-1">Konfirmasi Kehadiran</label>
+<select class="w-full text-xs rounded-xl border-gray-200 focus:border-royal-gold focus:ring-royal-gold" id="rsvp-status">
+<option value="Hadir">Ya, Saya Akan Hadir</option>
+<option value="Ragu-ragu">Masih Ragu-ragu</option>
+<option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-royal-charcoal mb-1">Jumlah Tamu</label>
+<select class="w-full text-xs rounded-xl border-gray-200 focus:border-royal-gold focus:ring-royal-gold" id="rsvp-guests">
+<option value="1">1 Orang</option>
+<option value="2">2 Orang</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-royal-charcoal mb-1">Ucapan &amp; Doa Restu</label>
+<textarea class="w-full text-xs rounded-xl border-gray-200 focus:border-royal-gold focus:ring-royal-gold" id="rsvp-message" placeholder="Tuliskan ucapan dan doa tulus Anda untuk Reska &amp; Lisda..." required="" rows="3"></textarea>
+</div>
+<button class="w-full py-3 bg-royal-gold hover:bg-royal-gold-dark text-white rounded-full text-xs font-semibold tracking-wider uppercase shadow-gold transition active:scale-95" type="submit">
+          Kirim Ucapan &amp; Konfirmasi
+        </button>
+</form>
+<!-- Live Wishes Stream -->
+<div class="space-y-3">
+<h4 class="font-cormorant text-xl font-bold text-royal-charcoal">Doa dari Para Sahabat</h4>
+<div class="space-y-3 max-h-80 overflow-y-auto custom-scrollbar pr-1" id="wishes-list">
+<!-- Sample Wish 1 -->
+<div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-semibold text-xs text-royal-charcoal">Rayhan &amp; Clarissa</span>
+<span class="text-[9px] bg-royal-olive-light text-royal-olive font-semibold px-2 py-0.5 rounded">Hadir</span>
+</div>
+<p class="text-xs text-neutral-600 italic">"Barakallahu lakum wa baraka alaikum. Selamat menempuh hidup baru Reska dan Lisda, semoga sakinah mawaddah warahmah selamanya!"</p>
+</div>
+<!-- Sample Wish 2 -->
+<div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-semibold text-xs text-royal-charcoal">Keluarga Besar Dr. Firman</span>
+<span class="text-[9px] bg-royal-gold-light text-royal-gold-dark font-semibold px-2 py-0.5 rounded">Hadir</span>
+</div>
+<p class="text-xs text-neutral-600 italic">"Selamat berbahagia untuk kedua mempelai dan keluarga besar. Semoga pernikahannya diberkahi kebahagiaan tak berujung."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Section 9 - RSVP & Ucapan Doa (Guestbook) -->
+<!-- BEGIN: Section 10 - Closing & Footer -->
+<footer class="relative py-16 px-6 bg-royal-charcoal text-white text-center overflow-hidden" data-purpose="footer-closing">
+<!-- Background subtle glow -->
+<div class="absolute inset-0 bg-radial from-royal-olive/20 to-transparent"></div>
+<div class="relative z-10 space-y-4">
+<div class="w-12 h-12 mx-auto rounded-full border border-royal-gold/60 flex items-center justify-center text-royal-gold">
+<i class="fa-solid fa-heart text-sm"></i>
+</div>
+<p class="text-xs text-neutral-300 max-w-xs mx-auto leading-relaxed">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+        </p>
+<div class="pt-4">
+<p class="text-[10px] tracking-[0.3em] uppercase text-royal-gold">Kami yang berbahagia,</p>
+<h3 class="font-cormorant text-4xl font-bold tracking-widest text-white mt-1" Reska &amp; Lisda</h3>
+<p class="text-[11px] text-neutral-400 mt-1">Beserta Seluruh Keluarga Besar</p>
+</div>
+<div class="pt-8 border-t border-white/10 text-[10px] text-neutral-400">
+<p>© 2025 Reska &amp; Lisda Wedding. All Rights Reserved.</p>
+<p class="text-[9px] text-neutral-500 mt-0.5">Crafted in Elegant Royal Chateau Garden Aesthetics • Video Invitation Edition</p>
+</div>
+</div>
+</footer>
+<!-- END: Section 10 - Closing & Footer -->
+<!-- BEGIN: Sticky Bottom Navigation Bar -->
+<nav
+    class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[425px] bg-white/95 backdrop-blur-md border-t border-gray-200 py-2.5 px-5 z-40 flex justify-between items-center shadow-lg"
+    data-purpose="bottom-navigation"
+>
+<a class="flex flex-col items-center gap-1 text-royal-charcoal hover:text-royal-gold transition text-center" href="#cover">
+<i class="fa-solid fa-house text-sm"></i>
+<span class="text-[9px] font-medium tracking-tight">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-royal-gold hover:text-royal-gold-dark transition text-center" href="#video-teaser">
+<i class="fa-solid fa-circle-play text-sm"></i>
+<span class="text-[9px] font-semibold tracking-tight">Video</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-neutral-400 hover:text-royal-gold transition text-center" href="#couple">
+<i class="fa-solid fa-heart text-sm"></i>
+<span class="text-[9px] font-medium tracking-tight">Couple</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-neutral-400 hover:text-royal-gold transition text-center" href="#events">
+<i class="fa-solid fa-calendar-check text-sm"></i>
+<span class="text-[9px] font-medium tracking-tight">Events</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-neutral-400 hover:text-royal-gold transition text-center" href="#reels-section">
+<i class="fa-solid fa-film text-sm"></i>
+<span class="text-[9px] font-medium tracking-tight">Reels</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-neutral-400 hover:text-royal-gold transition text-center" href="#rsvp">
+<i class="fa-solid fa-envelope text-sm"></i>
+<span class="text-[9px] font-medium tracking-tight">RSVP</span>
+</a>
+</nav>
+<!-- END: Sticky Bottom Navigation Bar -->
+</div>
+<!-- BEGIN: Interactive JavaScript -->
+<script data-purpose="guest-param-handler">
+    // Parse URL parameter ?to=Nama+Tamu
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const guestParam = urlParams.get('to') || urlParams.get('u');
+      if (guestParam) {
+        const guestElement = document.getElementById('guest-name');
+        if (guestElement) {
+          guestElement.innerText = decodeURIComponent(guestParam);
+        }
+      }
+    });
+  </script>
+<script data-purpose="audio-and-navigation">
+    // Audio Control and Unlock Action
+    const audio = document.getElementById('wedding-audio');
+    const musicBtn = document.getElementById('music-control');
+    const discIcon = document.getElementById('disc-icon');
+    const musicIndicator = document.getElementById('music-indicator');
+    const openBtn = document.getElementById('btn-open-invitation');
+    let isPlaying = false;
+
+    function toggleAudio() {
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          discIcon.classList.add('animate-spin-slow');
+          musicIndicator.classList.remove('hidden');
+        }).catch(err => console.log('Audio autoplay prevented:', err));
+      } else {
+        audio.pause();
+        isPlaying = false;
+        discIcon.classList.remove('animate-spin-slow');
+        musicIndicator.classList.add('hidden');
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleAudio);
+
+    openBtn.addEventListener('click', () => {
+      // Start audio
+      toggleAudio();
+      // Smooth scroll directly to Video Teaser Section
+      const videoTeaser = document.getElementById('video-teaser');
+      if (videoTeaser) {
+        videoTeaser.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Theme Palette Toggle Modal
+    const colorBtn = document.getElementById('color-palette-btn');
+    const paletteModal = document.getElementById('palette-modal');
+    const closePalette = document.getElementById('close-palette');
+
+    colorBtn.addEventListener('click', () => {
+      paletteModal.classList.toggle('opacity-0');
+      paletteModal.classList.toggle('pointer-events-none');
+      paletteModal.classList.toggle('-translate-y-4');
+    });
+
+    closePalette.addEventListener('click', () => {
+      paletteModal.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+    });
+
+    // Menu toggle smooth scroll
+    const menuBtn = document.getElementById('menu-toggle-btn');
+    menuBtn.addEventListener('click', () => {
+      document.getElementById('events').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+<script data-purpose="cinematic-video-simulation">
+    // Interactive 9:16 Video Teaser Mockup Player Controller
+    const videoTrigger = document.getElementById('video-play-trigger');
+    const ctrlPlayBtn = document.getElementById('ctrl-play-btn');
+    const ctrlPlayIcon = document.getElementById('ctrl-play-icon');
+    const playPauseIcon = document.getElementById('play-pause-icon');
+    const progressBar = document.getElementById('teaser-progress-bar');
+    const ctrlVolumeBtn = document.getElementById('ctrl-volume-btn');
+    const ctrlVolumeIcon = document.getElementById('ctrl-volume-icon');
+    const ctrlTimer = document.getElementById('ctrl-timer');
+    const soundBars = document.getElementById('sound-bars');
+    let isVideoPlaying = false;
+    let videoProgress = 35;
+    let progressInterval = null;
+    let isMuted = false;
+
+    function toggleVideoPlayback() {
+      isVideoPlaying = !isVideoPlaying;
+      if (isVideoPlaying) {
+        ctrlPlayIcon.classList.replace('fa-play', 'fa-pause');
+        playPauseIcon.classList.replace('fa-play', 'fa-pause');
+        videoTrigger.classList.add('opacity-0', 'hover:opacity-100');
+        soundBars.classList.remove('opacity-40');
+        
+        // Ensure ambient audio is playing
+        if (!isPlaying) {
+          toggleAudio();
+        }
+
+        // Simulate video progress
+        progressInterval = setInterval(() => {
+          videoProgress += 1;
+          if (videoProgress > 100) videoProgress = 0;
+          progressBar.style.width = videoProgress + '%';
+
+          const currentSeconds = Math.floor((videoProgress / 100) * 165);
+          const mins = String(Math.floor(currentSeconds / 60)).padStart(2, '0');
+          const secs = String(currentSeconds % 60).padStart(2, '0');
+          ctrlTimer.innerText = `${mins}:${secs} / 02:45`;
+        }, 1000);
+
+      } else {
+        ctrlPlayIcon.classList.replace('fa-pause', 'fa-play');
+        playPauseIcon.classList.replace('fa-pause', 'fa-play');
+        videoTrigger.classList.remove('opacity-0');
+        soundBars.classList.add('opacity-40');
+        clearInterval(progressInterval);
+      }
+    }
+
+    videoTrigger.addEventListener('click', toggleVideoPlayback);
+    ctrlPlayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleVideoPlayback();
+    });
+
+    ctrlVolumeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isMuted = !isMuted;
+      if (isMuted) {
+        ctrlVolumeIcon.classList.replace('fa-volume-high', 'fa-volume-xmark');
+        audio.muted = true;
+      } else {
+        ctrlVolumeIcon.classList.replace('fa-volume-xmark', 'fa-volume-high');
+        audio.muted = false;
+      }
+    });
+
+    // Modal Video Player Controls
+    const videoModal = document.getElementById('video-modal');
+    const modalTitle = document.getElementById('modal-video-title');
+    const modalDuration = document.getElementById('modal-video-duration');
+    const modalDesc = document.getElementById('modal-video-desc');
+
+    function openVideoModal(title, duration, description) {
+      modalTitle.innerText = title;
+      modalDuration.innerText = 'Durasi: ' + duration;
+      modalDesc.innerText = description;
+      videoModal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    document.getElementById('ctrl-fullscreen-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openVideoModal( Reska & Lisda - Cinematic Teaser Film (Full Screen)', '02:45', 'Film sinematik pranikah dengan kualitas 4K UHD Ultra Wide Color Gamut.');
+    });
+  </script>
+<script data-purpose="countdown-clock">
+    // Countdown Timer to 11 December 2025
+    const targetDate = new Date("December 11, 2025 08:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = String(days).padStart(2, '0');
+        document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+<script data-purpose="clipboard-and-rsvp">
+    // Copy Account Number with Toast Notification
+    function copyToClipboard(text, bankName) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copy-toast');
+        toast.innerText = `${bankName} berhasil disalin!`;
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2200);
+      });
+    }
+
+    // Guestbook submission simulator
+    const rsvpForm = document.getElementById('rsvp-form');
+    const wishesList = document.getElementById('wishes-list');
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value;
+      const status = document.getElementById('rsvp-status').value;
+      const message = document.getElementById('rsvp-message').value;
+
+      const badgeColor = status === 'Hadir' ? 'bg-royal-olive-light text-royal-olive' : 'bg-gray-100 text-gray-600';
+
+      const newCard = document.createElement('div');
+      newCard.className = 'bg-white p-4 rounded-xl border border-royal-gold/30 shadow-sm transition-all duration-300';
+      newCard.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="font-semibold text-xs text-royal-charcoal">${name}</span>
+          <span class="text-[9px] ${badgeColor} font-semibold px-2 py-0.5 rounded">${status}</span>
+        </div>
+        <p class="text-xs text-neutral-600 italic">"${message}"</p>
+      `;
+
+      wishesList.prepend(newCard);
+      rsvpForm.reset();
+
+      const toast = document.getElementById('copy-toast');
+      toast.innerText = 'Terima kasih atas ucapan dan doanya!';
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2500);
+    });
+  </script>
+<!-- END: Interactive JavaScript -->
+</body></html>
